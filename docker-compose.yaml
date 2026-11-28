@@ -1,0 +1,26 @@
+services:
+  
+  vhs_postgres:
+    image: postgres:15
+    container_name: vhs_db_container
+    
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: vhsdbzlo
+      POSTGRES_DB: vhs_db
+    
+    ports:
+      - "5432:5432"
+    
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      
+#  vhs_etl:
+#    build: .
+#    container_name: vhs_etl_container
+#    volumes:
+#      - .:/app
+#    command: python init_db.py
+
+volumes:
+  postgres_data:
